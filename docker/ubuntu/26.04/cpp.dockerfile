@@ -1,0 +1,19 @@
+ARG base=ubuntu:26.04
+FROM $base
+
+ARG username
+ARG groupname
+ARG uid
+ARG gid
+
+RUN apt-get update && apt-get install -y \
+        # @note: the `bfd` linkers is included in the `binunitls` package
+        binutils llvm libtree lld mold \
+        g++ g++-16 clang clang-22 \
+        libc++-dev \
+        clang-format clang-tidy clang-tools \
+        gdb lldb ltrace strace valgrind \
+        autoconf automake m4 autotools-dev libtool \
+        make ninja-build cmake cmake-data scons meson ccache pkg-config \
+        doxygen graphviz \
+        libboost-all-dev libjemalloc-dev libgoogle-perftools-dev
