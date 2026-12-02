@@ -191,7 +191,7 @@ for c in $components; do
   build_args="$build_args --build-arg uid=$(id -u) "
   build_args="$build_args --build-arg gid=$(id -g)"
   if [ -z "$(docker image ls -q "$image_name:$image_tag")" ]; then
-    docker image build -f "$image_dockerfile" "$build_args" \
+    docker image build -f "$image_dockerfile" $build_args \
         -t "$image_name:$image_tag" "$prog_dir"
   fi
   base_image="$image_name:$image_tag"
